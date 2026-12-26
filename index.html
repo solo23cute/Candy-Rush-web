@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Candy Rush — Web Edition</title>
+<meta name="description" content="Candy Rush, the candy endless-runner, now playable in your browser. 1,551 levels, 221 candy worlds, 436 collectible pets.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ======================= TITLE ======================= -->
+  <section id="screen-title" class="screen active">
+    <div class="title-wrap">
+      <div class="title-kicker">🍭 THE CANDY ENDLESS RUNNER 🍬</div>
+      <h1 id="brick-title" aria-label="Candy Rush"></h1>
+      <div class="title-sub">Web Edition · 1,551 levels · 221 candy worlds · 436 pets</div>
+      <div class="title-coins">🪙 <span id="title-coins">0</span> coins</div>
+      <div class="menu-buttons">
+        <button class="btn btn-big btn-pink" id="btn-play">▶&nbsp; PLAY</button>
+        <button class="btn btn-purple" id="btn-collection">🐾&nbsp; Collection &amp; Shop</button>
+        <button class="btn btn-blue" id="btn-how">❓&nbsp; How to Play</button>
+      </div>
+      <div class="title-note">Your Android favourites, rebuilt for the browser — same levels, same worlds, same pets.</div>
+    </div>
+  </section>
+
+  <!-- ======================= HOW TO ======================= -->
+  <section id="screen-how" class="screen">
+    <div class="panel">
+      <h2>How to Play</h2>
+      <ul class="how-list">
+        <li>⬅️ ➡️ or <b>A / D</b> — switch lanes</li>
+        <li>⬆️ / <b>W</b> / <b>Space</b> — jump the hurdles</li>
+        <li>📱 On touch screens, use the on-screen buttons (or swipe)</li>
+        <li>🍬 Collect candies and sparks for score and coins</li>
+        <li>🧲 Power-ups: <b>Magnet</b> pulls candy in · <b>Shield</b> blocks one crash · <b>Boost</b> is a speed burst · <b>Sugar Rush</b> doubles score</li>
+        <li>🏁 Reach the finish flag to complete the level and unlock the next one</li>
+        <li>🐾 Buy pets, trails and skins in the Collection — your pet runs beside you and its ability helps</li>
+        <li>💾 Progress saves in this browser automatically</li>
+      </ul>
+      <button class="btn btn-pink" data-nav="title">← Back</button>
+    </div>
+  </section>
+
+  <!-- ======================= LEVELS ======================= -->
+  <section id="screen-levels" class="screen">
+    <div class="panel panel-wide">
+      <div class="panel-head">
+        <h2>Choose a Level</h2>
+        <div class="head-coins">🪙 <span id="levels-coins">0</span></div>
+      </div>
+      <div class="filter-row">
+        <input id="level-search" type="search" placeholder="Search levels or worlds…">
+        <select id="level-family">
+          <option value="">All families</option>
+        </select>
+        <select id="level-theme">
+          <option value="">All worlds</option>
+        </select>
+      </div>
+      <div id="level-grid" class="level-grid"></div>
+      <div class="pager">
+        <button class="btn btn-small" id="page-prev">← Prev</button>
+        <span id="page-info"></span>
+        <button class="btn btn-small" id="page-next">Next →</button>
+      </div>
+      <button class="btn btn-pink" data-nav="title">← Back</button>
+    </div>
+  </section>
+
+  <!-- ======================= SHOP / COLLECTION ======================= -->
+  <section id="screen-shop" class="screen">
+    <div class="panel panel-wide">
+      <div class="panel-head">
+        <h2>Collection &amp; Shop</h2>
+        <div class="head-coins">🪙 <span id="shop-coins">0</span></div>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-tab="pets">🐾 Pets (<span id="pet-count">0</span>)</button>
+        <button class="tab" data-tab="trails">🌈 Trails (<span id="trail-count">0</span>)</button>
+        <button class="tab" data-tab="skins">🎨 Skins (<span id="skin-count">0</span>)</button>
+      </div>
+      <div class="filter-row" id="pet-filters">
+        <input id="pet-search" type="search" placeholder="Search pets…">
+        <select id="pet-family"><option value="">All families</option></select>
+        <select id="pet-tier"><option value="">All tiers</option></select>
+      </div>
+      <div id="shop-grid" class="shop-grid"></div>
+      <div class="pager" id="shop-pager">
+        <button class="btn btn-small" id="shop-prev">← Prev</button>
+        <span id="shop-page-info"></span>
+        <button class="btn btn-small" id="shop-next">Next →</button>
+      </div>
+      <button class="btn btn-pink" data-nav="title">← Back</button>
+    </div>
+  </section>
+
+  <!-- ======================= GAME ======================= -->
+  <section id="screen-game" class="screen">
+    <div id="game-wrap">
+      <canvas id="game-canvas" width="960" height="540"></canvas>
+      <div id="hud">
+        <div class="hud-left">
+          <div id="hud-level">Level 1</div>
+          <div id="hud-theme"></div>
+        </div>
+        <div class="hud-mid">
+          <div id="hud-score">0</div>
+          <div id="hud-progress"><div id="hud-progress-fill"></div><span id="hud-progress-flag">🏁</span></div>
+        </div>
+        <div class="hud-right">
+          <div id="hud-coins">🪙 0</div>
+          <button class="btn btn-small" id="btn-pause">⏸ Pause</button>
+          <button class="btn btn-small" id="btn-quit">✖ Quit</button>
+        </div>
+      </div>
+      <div id="power-banner"></div>
+      <div id="countdown"></div>
+      <div id="touch-controls">
+        <button id="tc-left" aria-label="Move left">⬅️</button>
+        <button id="tc-jump" aria-label="Jump">⬆️</button>
+        <button id="tc-right" aria-label="Move right">➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= RESULTS ======================= -->
+  <section id="screen-results" class="screen">
+    <div class="panel">
+      <h2 id="result-title">Level Complete!</h2>
+      <div id="result-stars" class="result-stars">⭐⭐⭐</div>
+      <div class="result-rows">
+        <div><span>Score</span><b id="result-score">0</b></div>
+        <div><span>Best score</span><b id="result-best">0</b></div>
+        <div><span>Candies</span><b id="result-candies">0</b></div>
+        <div><span>Coins earned</span><b id="result-coins">0</b></div>
+        <div><span>Distance</span><b id="result-dist">0 m</b></div>
+      </div>
+      <div class="menu-buttons">
+        <button class="btn btn-pink" id="btn-next-level">Next Level ▶</button>
+        <button class="btn btn-purple" id="btn-replay">↻ Replay</button>
+        <button class="btn btn-blue" id="btn-to-levels">All Levels</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="src/data.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
